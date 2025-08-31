@@ -1,0 +1,150 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+interface Book {
+  title: string;
+  author: string;
+  cover: string;
+  description: string;
+  price: string;
+}
+
+@Component({
+  selector: 'app-book-list',
+  standalone: true,
+  imports: [CommonModule ],
+  template: `
+    <div class="book-container">
+      <div class="book-list">
+        <div class="book-item" *ngFor="let book of books" (click)="selectBook(book)">
+          <img [src]="book.cover" [alt]="book.title" class="book-img" />
+          <p class="book-title">{{ book.title }}</p>
+        </div>
+      </div>
+
+      <div class="book-details" *ngIf="selectedBook">
+        <h2 class="book-title">{{ selectedBook.title }}</h2>
+        <p class="book-author">by {{ selectedBook.author }}</p>
+        <img [src]="selectedBook.cover" [alt]="selectedBook.title" class="book-cover-img" />
+        <p class="book-description">{{ selectedBook.description }}</p>
+        <p class="book-price">{{ selectedBook.price }}</p>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .book-container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      font-family: Arial;
+    }
+
+    .book-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 150px;
+    }
+
+    .book-item {
+      cursor: pointer;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: transform 0.2s;
+      background-color: #f9f9f9;
+    }
+
+    .book-item:hover {
+      box-shadow: 0px 4px 8px #00000033;
+      position: relative;
+      top: -5px;
+      background-color: #f3f3f3;
+    }
+
+    .book-img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .book-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      margin: 0;
+    }
+
+    .book-details {
+     display: none;
+      flex-grow: 1;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0px 4px 6px #0000001A;
+    }
+
+    .book-author {
+      font-size: 16px;
+      color: #555;
+      margin: 5px 0 15px 0;
+    }
+
+    .book-cover-img {
+      width: 200px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .book-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .book-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  `]
+})
+export class BookListComponent {
+  books: Book[] = [
+    {
+      title: 'The Pragmatic Programmer',
+      author: 'Andrew Hunt',
+      cover: 'assets/img/1.jpg',
+      description: 'A guide to pragmatic approaches to software development.',
+      price: '35$'
+    },
+    {
+      title: 'Clean Code',
+      author: 'Robert C. Martin',
+      cover: 'assets/img/2.jpg',
+      description: 'A Handbook of Agile Software Craftsmanship.',
+      price: '40$'
+    },
+    {
+      title: 'Design Patterns',
+      author: 'Erich Gamma',
+      cover: 'assets/img/3.jpg',
+      description: 'Elements of Reusable Object-Oriented Software.',
+      price: '50$'
+    }
+  ];
+
+  selectedBook: Book | null = null;
+
+  selectBook(book: Book) {
+    this.selectedBook = book;
+  }
+}

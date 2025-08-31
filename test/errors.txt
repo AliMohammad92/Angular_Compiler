@@ -1,0 +1,63 @@
+
+
+interface Product {
+  name: string;
+  src: string;
+  details: string;
+  price: string;
+}
+
+@Component({
+  selector: 'app-test',
+  standalone: true,
+  imports: [CommonModule ],
+  template: `
+    <div class="product-container">
+      <div class="product-list">
+        <div class="product-item" *ngFor="let product of products" (click)="selectProduct(product)">
+          <img [src]="product.src" [alt]="product.name" class="product-img" />
+          <p class="product-name">{{ product.name }}</p>
+        </div>
+      </div>
+      <div class="product-details" *ngIf="selectedProduct">
+        <h2 class="product-title">{{ selectedProduct.name }}</h2>
+        <img [src]="selectedProduct.src" [alt]="selectedProduct.name" class="product-details-img" />
+        <p class="product-description">{{ selectedProduct.details }}</p>
+        <p class="product-description">{{ selectedProduct.price }}</p>
+      </div>
+    </div>
+  `,
+
+})
+export Class testComponent {
+
+  products: Product[] = [
+    { name: 'Product 1', src: 'assets/product1.jfif', details: 'Details of Product 1.', price: '100$' },
+    { name: 'Product 2', src: 'assets/product2.jfif', details: 'Details of Product 2.', price: '40$' },
+    { name: 'Product 3', src: 'assets/product3.jfif', details: 'Details of Product 3.', price: '60$' },
+  ];
+
+  selectedProduct: Product | null = null;
+
+  selectProduct(product: Product) {
+    this.selectedProduct = product;
+  }
+
+
+
+  //
+  mismatchType: number = "wrong";
+  //
+  welcomeMessage: string = "Welcome to our product list!";
+  welcomeMessage: string = "Welcome to our product list2!";
+  //
+  notInitialized: string;
+  //
+  arr = [4, "ob", 5]
+  //
+
+
+
+
+
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+</head>
+<body>
+
+<script>
+const selectedBook = "null";
+
+
+
+function selectBook() {
+
+}
+
+
+
+
+
+const bookList = document.querySelector(".book-list");
+bookList.innerHTML = "";
+const details = document.querySelector(".book-details");
+
+books.forEach(book => {
+    const item = document.createElement("div");
+    item.className = "book-item";
+
+    const img = document.createElement("img");
+    img.className = "book-img";
+    img.src = book.cover;
+    img.alt = book.title;
+
+    const name = document.createElement("p");
+    name.className = "book-title";
+    name.innerText = book.title;
+
+    item.appendChild(img);
+    item.appendChild(name);
+    bookList.appendChild(item);
+
+    item.addEventListener("click", () => selectBook(book));
+});
+
+function selectBook(book) {
+    details.style.display = "block";
+    details.querySelector(".book-title").innerText = book.title;
+    details.querySelector(".book-cover-img").src = book.cover;
+    details.querySelector(".book-author").innerText = book.author;
+    const desc = details.querySelectorAll(".book-description");
+    desc[0].innerText = book.description;
+    details.querySelector(".book-price").innerText = book.price;
+}
+</script>
+</body>
+</html>
